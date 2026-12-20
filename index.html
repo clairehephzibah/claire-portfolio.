@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e8">
+  <meta name="description" content="Claire Hephzibah is a book promotion specialist helping authors strengthen their Amazon presence, create memorable launch assets, and connect books with the right readers.">
+  <meta name="author" content="Claire Hephzibah">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Claire Hephzibah | Thoughtful book promotion">
+  <meta property="og:description" content="Make your book easier to discover, easier to love, and harder to scroll past.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Claire Hephzibah | Book Promotion Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f0e8;
+      --paper-2: #fffdf8;
+      --ink: #191b2b;
+      --muted: #666575;
+      --line: rgba(25, 27, 43, .15);
+      --violet: #7562d9;
+      --violet-deep: #5744c4;
+      --lime: #d7f36a;
+      --coral: #ff785d;
+      --blue: #bcdcff;
+      --card: #fffdf8;
+      --shadow: 0 24px 70px rgba(34, 28, 54, .10);
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body.dark {
+      --paper: #151522;
+      --paper-2: #202033;
+      --ink: #f8f4ed;
+      --muted: #b7b4c5;
+      --line: rgba(248, 244, 237, .17);
+      --card: #222236;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .26);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--coral); outline-offset: 4px;
+    }
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 1000;
+      background: var(--ink); color: var(--paper-2); padding: 10px 14px; border-radius: 10px;
+    }
+    .skip-link:focus { top: 14px; }
+    .shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--muted); font-size: .76rem; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--coral); }
+    .section { padding: 112px 0; }
+    .section-heading { max-width: 720px; margin-bottom: 46px; }
+    .section-heading h2 {
+      margin: 15px 0 14px; font: 600 clamp(2.3rem, 5.5vw, 4.4rem)/1.02 var(--serif);
+      letter-spacing: -.045em;
+    }
+    .section-heading p { color: var(--muted); max-width: 590px; font-size: 1.02rem; margin: 0; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(18px); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.03em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+      color: #fff; background: var(--violet); font: 600 1.05rem var(--serif); transform: rotate(-5deg);
+      box-shadow: 4px 4px 0 var(--lime);
+    }
+    .brand-name { font-size: .98rem; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: .88rem; font-weight: 600; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--violet); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle, .menu-toggle {
+      border: 1px solid var(--line); color: var(--ink); background: transparent;
+      width: 42px; height: 42px; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .theme-toggle:hover, .menu-toggle:hover { transform: translateY(-2px); background: var(--paper-2); }
+    .menu-toggle { display: none; font-size: 1.1rem; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 50px; padding: 0 22px; border-radius: 999px; border: 1px solid transparent;
+      background: var(--ink); color: var(--paper-2); font-size: .9rem; font-weight: 700;
+      box-shadow: 0 8px 0 rgba(25, 27, 43, .08); transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      cursor: pointer;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 12px 0 rgba(25, 27, 43, .08); }
+    .button.primary { background: var(--violet); color: white; }
+    .button.primary:hover { background: var(--violet-deep); }
+    .button.light { background: var(--lime); color: #202033; }
+    .button.outline { background: transparent; color: var(--ink); border-color: var(--line); box-shadow: none; }
+    .button.outline:hover { background: var(--paper-2); }
+    .arrow { font-size: 1.1rem; line-height: 1; }
+
+    /* HERO */
+    .hero { padding: 66px 0 80px; position: relative; isolation: isolate; }
+    .hero::before {
+      content: ""; width: 430px; height: 430px; border-radius: 50%;
+      position: absolute; z-index: -1; right: -195px; top: 35px;
+      background: radial-gradient(circle, rgba(215,243,106,.58), rgba(215,243,106,0) 68%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 44px; align-items: center; }
+    .hero-copy { padding: 32px 0 40px; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 99px; font-size: .76rem; font-weight: 700; color: var(--muted); margin-bottom: 26px; }
+    .availability span { width: 8px; height: 8px; border-radius: 50%; background: #6ebd81; box-shadow: 0 0 0 4px rgba(110,189,129,.15); }
+    .hero h1 { margin: 0; font: 600 clamp(3.4rem, 7.2vw, 6.3rem)/.91 var(--serif); letter-spacing: -.065em; max-width: 720px; }
+    .hero h1 em { color: var(--violet); font-style: normal; position: relative; display: inline-block; }
+    .hero h1 em::after { content: ""; position: absolute; height: 11px; left: 2px; right: 2px; bottom: -1px; z-index: -1; background: var(--lime); transform: rotate(-2deg); border-radius: 100%; }
+    .hero-intro { color: var(--muted); max-width: 525px; font-size: 1.08rem; margin: 27px 0 30px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 42px; display: flex; align-items: center; gap: 13px; color: var(--muted); font-size: .8rem; }
+    .note-avatars { display: flex; padding-left: 5px; }
+    .note-avatars span { width: 29px; height: 29px; border: 2px solid var(--paper); border-radius: 50%; margin-left: -6px; display: grid; place-items: center; font-size: .7rem; font-weight: 700; }
+    .note-avatars span:nth-child(1) { background: var(--coral); color: #2b2030; }
+    .note-avatars span:nth-child(2) { background: var(--blue); color: #202033; }
+    .note-avatars span:nth-child(3) { background: var(--lime); color: #202033; }
+    .hero-art { min-height: 590px; position: relative; display: grid; place-items: center; }
+    .art-board {
+      width: min(100%, 510px); height: 520px; border-radius: 42% 58% 51% 49% / 47% 42% 58% 53%;
+      position: relative; background: var(--violet); overflow: hidden; transform: rotate(2deg);
+      box-shadow: var(--shadow);
+    }
+    .art-board::before { content: ""; position: absolute; width: 360px; height: 360px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; left: 66px; top: 76px; }
+    .art-board::after { content: ""; position: absolute; width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; left: 37px; top: 48px; }
+    .sun { position: absolute; right: 42px; top: 35px; width: 125px; height: 125px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 18px rgba(215,243,106,.13); }
+    .orbit-word { position: absolute; top: 28px; left: 45px; color: rgba(255,255,255,.85); font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; transform: rotate(-9deg); }
+    .book-stack { position: absolute; inset: 0; display: grid; place-items: center; }
+    .book {
+      position: absolute; width: 205px; height: 282px; border-radius: 9px 15px 15px 9px;
+      box-shadow: 18px 24px 35px rgba(22, 17, 56, .28), inset 7px 0 rgba(255,255,255,.18);
+      display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 24px;
+      transform-style: preserve-3d;
+    }
+    .book::before { content: ""; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,.35); }
+    .book small { font-size: .53rem; letter-spacing: .2em; font-weight: 700; text-transform: uppercase; opacity: .75; }
+    .book strong { font: 600 2.0rem/.98 var(--serif); letter-spacing: -.04em; margin: 18px 0; }
+    .book i { width: 42px; height: 2px; background: currentColor; opacity: .6; }
+    .book-one { background: #f6e2cf; color: #2b2137; z-index: 3; transform: translate(-45px, 28px) rotate(-9deg); }
+    .book-two { background: var(--coral); color: #2a1830; z-index: 2; transform: translate(62px, -5px) rotate(8deg); }
+    .book-three { background: #bcdcff; color: #1d2c4d; z-index: 1; transform: translate(5px, 61px) rotate(1deg); }
+    .sticker { position: absolute; z-index: 5; width: 104px; height: 104px; display: grid; place-items: center; text-align: center; border-radius: 50%; right: 7px; bottom: 52px; background: var(--lime); color: #242137; font: 600 1rem/1.05 var(--serif); transform: rotate(11deg); box-shadow: 0 10px 20px rgba(27,22,45,.15); }
+    .art-caption { position: absolute; bottom: 1px; left: 22px; color: var(--muted); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+    .floating-tag { position: absolute; z-index: 6; padding: 12px 16px; border-radius: 14px; background: var(--paper-2); color: var(--ink); box-shadow: var(--shadow); font-size: .78rem; font-weight: 700; }
+    .floating-tag.tag-top { top: 75px; left: -12px; transform: rotate(-5deg); }
+    .floating-tag.tag-bottom { bottom: 92px; left: 1px; transform: rotate(4deg); }
+    .spark { position: absolute; z-index: 7; color: var(--lime); font-size: 2.3rem; }
+    .spark.one { right: -2px; top: 156px; transform: rotate(15deg); }
+    .spark.two { left: 14px; bottom: 175px; color: var(--coral); font-size: 1.5rem; }
+
+    .ticker { background: var(--lime); color: #202033; overflow: hidden; border-block: 1px solid rgba(25,27,43,.16); }
+    .ticker-track { display: flex; width: max-content; gap: 32px; padding: 15px 0; animation: ticker 32s linear infinite; font-size: .76rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .ticker-track span { display: inline-flex; align-items: center; gap: 32px; }
+    .ticker-track b { color: var(--violet); font-size: 1.15rem; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    /* INTRO */
+    .intro-grid { display: grid; grid-template-columns: .76fr 1.24fr; gap: 80px; align-items: start; }
+    .intro-stamp { position: sticky; top: 125px; width: min(100%, 290px); aspect-ratio: 1; border-radius: 50%; background: var(--coral); display: grid; place-items: center; padding: 35px; text-align: center; color: #281d32; transform: rotate(-6deg); }
+    .intro-stamp::before { content: ""; position: absolute; inset: 13px; border: 1px dashed rgba(40,29,50,.48); border-radius: 50%; }
+    .intro-stamp span { font: 600 2.2rem/.98 var(--serif); max-width: 200px; }
+    .intro-copy h2 { font: 600 clamp(2.4rem, 5vw, 4.2rem)/1.03 var(--serif); letter-spacing: -.05em; margin: 14px 0 24px; }
+    .intro-copy h2 em { color: var(--violet); font-style: italic; }
+    .intro-copy p { color: var(--muted); font-size: 1.04rem; max-width: 710px; }
+    .principles { margin-top: 34px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .principle { border-top: 1px solid var(--line); padding: 15px 4px 0; }
+    .principle strong { display: block; margin-bottom: 5px; font-size: .9rem; }
+    .principle span { color: var(--muted); font-size: .84rem; }
+
+    /* SERVICES */
+    .services { background: var(--paper-2); border-block: 1px solid var(--line); }
+    .services-top { display: flex; justify-content: space-between; gap: 34px; align-items: end; margin-bottom: 44px; }
+    .services-top .section-heading { margin: 0; }
+    .services-aside { max-width: 250px; color: var(--muted); font-size: .85rem; padding-bottom: 8px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .service-card { min-height: 275px; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 25px; background: var(--card); position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .service-card:nth-child(2), .service-card:nth-child(5) { background: #eee9ff; color: #221d3e; }
+    .service-card:nth-child(3) { background: #ffe3da; color: #2a1e31; }
+    .service-card:nth-child(4) { background: #e1efff; color: #202d45; }
+    .service-card:nth-child(6) { background: #e9f5bf; color: #242b24; }
+    .service-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: rgba(255,255,255,.62); font-size: 1.4rem; margin-bottom: 31px; }
+    .service-number { position: absolute; right: 24px; top: 25px; font-size: .72rem; opacity: .5; font-weight: 700; letter-spacing: .12em; }
+    .service-card h3 { font: 600 1.48rem/1.08 var(--serif); letter-spacing: -.025em; margin: 0 0 10px; max-width: 260px; }
+    .service-card p { margin: 0; font-size: .86rem; line-height: 1.65; opacity: .76; max-width: 300px; }
+
+    /* WORK */
+    .work-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 64px; align-items: center; }
+    .work-copy h2 { font: 600 clamp(2.4rem, 5vw, 4.2rem)/1 var(--serif); letter-spacing: -.05em; margin: 14px 0 22px; }
+    .work-copy p { color: var(--muted); }
+    .work-card { display: grid; grid-template-columns: .84fr 1.16fr; min-height: 390px; background: #201d37; color: #fffaf0; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow); }
+    .work-visual { position: relative; min-height: 390px; background: #7b69df; overflow: hidden; display: grid; place-items: center; }
+    .mountain { position: absolute; bottom: 0; width: 120%; height: 60%; background: #d5ed8d; clip-path: polygon(0 100%, 24% 28%, 38% 52%, 61% 0, 100% 100%); }
+    .mountain.back { bottom: 37px; left: -15px; background: #b7d4f8; opacity: .9; clip-path: polygon(0 100%, 34% 13%, 52% 50%, 72% 0, 100% 100%); }
+    .mountain.front { background: #28334b; height: 45%; clip-path: polygon(0 100%, 19% 32%, 43% 61%, 66% 5%, 100% 100%); }
+    .moon { position: absolute; top: 48px; right: 48px; width: 70px; height: 70px; border-radius: 50%; background: #ffe5b8; box-shadow: 0 0 0 13px rgba(255,229,184,.13); }
+    .denali-word { position: absolute; left: 22px; top: 22px; font: 600 2.3rem/.9 var(--serif); color: #fffaf0; letter-spacing: -.04em; }
+    .work-info { padding: 43px 39px; display: flex; flex-direction: column; justify-content: center; }
+    .work-info .eyebrow { color: #bcb4ed; }
+    .work-info h3 { font: 600 clamp(1.8rem, 3.2vw, 2.7rem)/1.02 var(--serif); letter-spacing: -.04em; margin: 19px 0 14px; }
+    .work-info p { color: #d0cddd; font-size: .92rem; }
+    .work-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .work-tags span { border: 1px solid rgba(255,255,255,.22); border-radius: 99px; padding: 7px 11px; font-size: .69rem; letter-spacing: .04em; color: #f0ebff; }
+    .work-disclaimer { color: var(--muted); font-size: .75rem; margin-top: 14px; }
+
+    /* PROCESS */
+    .process { background: #211e39; color: #fffaf0; position: relative; overflow: hidden; }
+    .process::after { content: "CH"; position: absolute; right: -15px; bottom: -150px; font: 700 28rem/.8 var(--serif); color: rgba(255,255,255,.035); pointer-events: none; }
+    .process .eyebrow { color: #c7c0ea; }
+    .process .section-heading p { color: #c8c3d6; }
+    .process .section-heading h2 { color: #fffaf0; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; z-index: 1; }
+    .step { padding: 24px 22px 12px 0; border-top: 1px solid rgba(255,255,255,.25); margin-right: 20px; }
+    .step-no { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--lime); color: #211e39; font-size: .75rem; font-weight: 800; margin-bottom: 28px; }
+    .step h3 { font: 600 1.55rem var(--serif); margin: 0 0 8px; }
+    .step p { color: #c8c3d6; font-size: .86rem; margin: 0; max-width: 230px; }
+
+    /* CONTACT */
+    .contact { padding: 112px 0 74px; }
+    .contact-panel { position: relative; padding: 62px; border-radius: 36px; background: var(--violet); color: white; overflow: hidden; box-shadow: var(--shadow); }
+    .contact-panel::before, .contact-panel::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; pointer-events: none; }
+    .contact-panel::before { width: 410px; height: 410px; right: -90px; top: -180px; }
+    .contact-panel::after { width: 520px; height: 520px; right: -145px; top: -235px; }
+    .contact-inner { position: relative; z-index: 1; max-width: 750px; }
+    .contact-panel .eyebrow { color: #e3ddff; }
+    .contact-panel h2 { font: 600 clamp(2.7rem, 6vw, 5rem)/.98 var(--serif); letter-spacing: -.055em; margin: 19px 0; }
+    .contact-panel p { color: #e8e3ff; max-width: 570px; margin-bottom: 28px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-actions .button { background: var(--lime); color: #201d37; }
+    .contact-actions .button.outline { color: white; border-color: rgba(255,255,255,.45); background: transparent; }
+    .contact-actions .button.outline:hover { background: rgba(255,255,255,.12); }
+    .contact-email { display: block; margin-top: 24px; font-size: .9rem; color: #efeaff; }
+    footer { padding: 26px 0 34px; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; color: var(--muted); font-size: .78rem; }
+    .footer-links { display: flex; gap: 20px; align-items: center; }
+    .footer-links a:hover { color: var(--violet); }
+    .footer-brand { color: var(--ink); font-weight: 700; }
+
+    .js-enabled [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    [data-reveal].visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js-enabled [data-reveal] { opacity: 1; transform: none; }
+    }
+    @media (max-width: 900px) {
+      .nav-links { gap: 18px; }
+      .hero-grid { grid-template-columns: 1fr .9fr; gap: 16px; }
+      .hero-art { min-height: 500px; }
+      .art-board { height: 440px; }
+      .book { width: 170px; height: 238px; }
+      .book strong { font-size: 1.7rem; }
+      .intro-grid { gap: 44px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .work-layout { gap: 34px; }
+      .work-card { grid-template-columns: .78fr 1.22fr; }
+      .work-info { padding: 32px 28px; }
+      .steps { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 34px, 540px); }
+      .section { padding: 80px 0; }
+      .nav { min-height: 68px; }
+      .brand-name { font-size: .9rem; }
+      .menu-toggle { display: grid; }
+      .nav-actions > .button { display: none; }
+      .nav-links {
+        position: absolute; top: 68px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch;
+        gap: 0; padding: 10px 22px 18px; background: var(--paper-2); border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 2px; border-bottom: 1px solid var(--line); }
+      .hero { padding: 46px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy { padding: 10px 0 0; }
+      .hero h1 { font-size: clamp(3.45rem, 16vw, 5.1rem); }
+      .hero-intro { font-size: 1rem; }
+      .hero-art { min-height: 410px; margin-top: 8px; }
+      .art-board { height: 370px; width: 92%; }
+      .sun { width: 88px; height: 88px; right: 29px; top: 30px; }
+      .book { width: 145px; height: 210px; }
+      .book strong { font-size: 1.45rem; }
+      .sticker { width: 83px; height: 83px; right: -3px; bottom: 34px; font-size: .82rem; }
+      .floating-tag.tag-top { top: 47px; left: -1px; }
+      .floating-tag.tag-bottom { bottom: 47px; left: 0; }
+      .art-caption { left: 12px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 34px; }
+      .intro-stamp { position: relative; top: auto; width: 178px; padding: 20px; }
+      .intro-stamp span { font-size: 1.55rem; }
+      .intro-copy h2 { font-size: 2.8rem; }
+      .principles { gap: 18px 12px; }
+      .services-top { display: block; }
+      .services-aside { margin-top: 18px; max-width: 420px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 230px; }
+      .service-icon { margin-bottom: 24px; }
+      .work-layout { grid-template-columns: 1fr; gap: 30px; }
+      .work-card { grid-template-columns: 1fr; }
+      .work-visual { min-height: 280px; }
+      .work-info { padding: 31px 25px 35px; }
+      .steps { grid-template-columns: 1fr; gap: 26px; }
+      .step { margin-right: 0; padding-top: 18px; }
+      .step-no { margin-bottom: 16px; }
+      .contact { padding: 80px 0 48px; }
+      .contact-panel { padding: 38px 25px; border-radius: 27px; }
+      .contact-panel h2 { font-size: 3.25rem; }
+      .footer-row { flex-direction: column; align-items: flex-start; gap: 13px; }
+    }
+  
+    .portfolio-books,.travel{background:var(--paper-2);border-block:1px solid var(--line)}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .portfolio-book{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:18px}
+    .portfolio-book img{width:100%;height:310px;object-fit:contain;background:#ece8e1;border-radius:14px;padding:12px}
+    .portfolio-book h3,.price-cards h3,.video-note h3{font:600 1.5rem/1.1 var(--serif);margin:9px 0}
+    .portfolio-book p,.price-cards p,.video-note p{color:var(--muted);font-size:.9rem}
+    .portfolio-book a{font-weight:700;color:var(--violet);font-size:.85rem}
+    .project-type{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--violet)}
+    .mockup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .mockup-sample{min-height:360px;border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;box-shadow:var(--shadow);overflow:hidden}
+    .sample-a{background:#d8d0ef;color:#302344}.sample-b{background:#d4e2d4;color:#183b32}.sample-c{background:#f4d4bd;color:#472c34}
+    .sample-book{width:190px;height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;box-shadow:15px 20px 28px #16121f40;border-radius:5px 12px 12px 5px;border-left:8px solid #0002;background:linear-gradient(145deg,#f7e7c9,#d6b58e);transform:rotate(-4deg);color:#3e2d28}
+    .sample-b .sample-book{background:linear-gradient(145deg,#244b44,#0f2925);color:#f3e7ce;transform:rotate(4deg)}.sample-c .sample-book{background:linear-gradient(145deg,#f8e4a6,#d58a6c);transform:rotate(-2deg)}
+    .sample-book small{font-size:.55rem;letter-spacing:.18em}.sample-book strong{font:600 2rem/.95 var(--serif);margin:25px 0}.sample-book i{font-size:.65rem}
+    .mockup-sample>span{font-size:.75rem;font-weight:700;letter-spacing:.06em}
+    .pricing-feature{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;background:#211e39;color:#fffaf0;padding:38px;border-radius:26px;margin-bottom:18px}
+    .pricing-feature h3{font:600 2.4rem/1 var(--serif);margin:12px 0}.pricing-feature p{color:#d2cde2;max-width:370px}
+    .price-list>div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid #ffffff30;font-size:.9rem}.price-list strong{color:#d7f36a;white-space:nowrap}
+    .price-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.price-cards article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+    .starting-price{display:block;font:600 1.8rem var(--serif);color:var(--violet);margin:15px 0}.starting-price small{font:500 .8rem var(--sans);color:var(--muted)}
+    .travel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.travel-grid figure{margin:0;overflow:hidden;border-radius:20px;background:var(--card);border:1px solid var(--line)}.travel-grid img{width:100%;height:245px;object-fit:cover;display:block}.travel-grid figcaption{padding:15px;font-size:.82rem;font-weight:700}
+    .social-proof{background:var(--paper-2);border-block:1px solid var(--line)}
+    .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .social-post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+    .social-post p{margin:0;color:var(--muted);font-size:.9rem}
+    .social-post a{font-weight:700;color:var(--violet);overflow-wrap:anywhere}
+    .pricing-feature .price-list>div{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.17)}
+    .pricing-feature .price-list>div:last-child{border-bottom:0}
+    .pricing-feature .price-list span{font-weight:600}
+    .pricing-feature .price-list strong{color:#d7f58a;white-space:nowrap}
+    .payment-note{margin-top:18px;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+    .payment-note p{margin:6px 0;color:var(--muted)}
+    .video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#171525}
+    .video-note{margin-top:24px;border:1px solid var(--line);border-radius:20px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+
+    .real-mockup-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+    .real-mockup{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+    .mockup-scene{height:390px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate}
+    .scene-rose{background:radial-gradient(circle at 50% 38%,#fff4e9 0,#e9c8bb 48%,#aa777b 100%)}
+    .scene-sage{background:radial-gradient(circle at 50% 35%,#f5f0df 0,#c4d0b6 52%,#637b6c 100%)}
+    .scene-sand{background:radial-gradient(circle at 50% 35%,#fff1cb 0,#dfb878 52%,#9a633e 100%)}
+    .scene-label{position:absolute;top:20px;left:22px;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:rgba(40,32,32,.72)}
+    .book-object{position:relative;width:184px;height:260px;transform:perspective(900px) rotateY(-13deg) rotateZ(-2deg);filter:drop-shadow(18px 24px 14px rgba(37,25,22,.3));transition:transform .45s ease}
+    .book-object-wide{transform:perspective(900px) rotateY(12deg) rotateZ(2deg)}
+    .real-mockup:hover .book-object{transform:perspective(900px) rotateY(-5deg) translateY(-8px) rotateZ(0)}
+    .book-object img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;display:block;border-radius:2px 5px 5px 2px;box-shadow:inset -5px 0 8px rgba(0,0,0,.2)}
+    .book-spine{position:absolute;z-index:1;left:-13px;top:4px;width:15px;height:calc(100% - 8px);background:linear-gradient(90deg,#41352e,#b6a18b 55%,#59483d);transform:skewY(-2deg);box-shadow:inset -2px 0 3px rgba(0,0,0,.3)}
+    .scene-caption{position:absolute;bottom:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:end;color:rgba(35,29,27,.82);gap:10px}
+    .scene-caption span{font-size:.68rem;font-weight:900;letter-spacing:.13em}
+    .scene-caption small{font-size:.72rem;font-weight:600}
+    .mockup-info{padding:22px}
+    .mockup-info h3{font:600 1.45rem var(--serif);margin:8px 0}
+    .mockup-info p{font-size:.9rem;color:var(--muted);margin:0}
+    @media(max-width:850px){.real-mockup-stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.real-mockup-stage{grid-template-columns:1fr}.mockup-scene{height:360px}}
+
+    @media(max-width:850px){.portfolio-grid,.mockup-grid,.price-cards,.travel-grid{grid-template-columns:repeat(2,1fr)}.pricing-feature{grid-template-columns:1fr}}
+    @media(max-width:600px){.portfolio-grid,.mockup-grid,.price-cards,.travel-grid,.social-grid{grid-template-columns:1fr}.portfolio-book img{height:270px}.pricing-feature{padding:25px}.video-note{align-items:flex-start;flex-direction:column}.travel-grid img{height:220px}}
+
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Claire Hephzibah",
+    "jobTitle": "Book Promotion Specialist",
+    "email": "mailto:clairehephzibah@gmail.com",
+    "sameAs": ["https://x.com/HephzibahC14584"],
+    "knowsAbout": ["Book promotion", "Amazon book listing optimization", "Author branding", "Book trailers", "A+ Content", "Social media content", "Author websites"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#home" aria-label="Claire Hephzibah home">
+        <span class="brand-mark">CH</span><span class="brand-name">Claire Hephzibah</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#work">Selected work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#social-proof">X portfolio</a>
+        <a href="#process">How I work</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾</button>
+        <a class="button primary" href="#contact">Let's talk <span class="arrow">↗</span></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="shell hero-grid">
+        <div class="hero-copy" data-reveal>
+          <div class="availability"><span></span> Book promotion · Author-first strategy</div>
+          <p class="eyebrow">For stories that deserve to travel</p>
+          <h1>Make your book <em>impossible</em> to overlook.</h1>
+          <p class="hero-intro">I’m Claire Hephzibah, a book promotion specialist helping authors shape a stronger presence, create launch-ready visuals, and connect their books with the readers most likely to love them.</p>
+          <div class="hero-ctas">
+            <a class="button primary" href="#services">Explore my services <span class="arrow">↗</span></a>
+            <a class="button outline" href="mailto:clairehephzibah@gmail.com?subject=Book%20promotion%20enquiry">Work with Claire</a>
+          </div>
+          <div class="hero-note">
+            <div class="note-avatars" aria-hidden="true"><span>✦</span><span>✎</span><span>⌘</span></div>
+            <span>Thoughtful strategy. Creative execution. Clear communication.</span>
+          </div>
+        </div>
+        <div class="hero-art" data-reveal aria-label="Illustration of three colourful books arranged together">
+          <div class="art-board">
+            <span class="sun"></span>
+            <span class="orbit-word">Stories find their people · Stories find their people</span>
+            <div class="book-stack">
+              <div class="book book-three"><small>A story to remember</small><strong>Find<br>your<br>readers.</strong><i></i></div>
+              <div class="book book-two"><small>Make room for</small><strong>Big<br>ideas.</strong><i></i></div>
+              <div class="book book-one"><small>Every page has</small><strong>A<br>purpose.</strong><i></i></div>
+            </div>
+            <div class="sticker">Made for<br>book people</div>
+          </div>
+          <div class="floating-tag tag-top">✦ Strategy with a human touch</div>
+          <div class="floating-tag tag-bottom">✳ Creative assets that work</div>
+          <span class="spark one">✳</span><span class="spark two">✦</span>
+          <span class="art-caption">The story is only the beginning.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Book promotion services">
+      <div class="ticker-track" aria-hidden="true">
+        <span>Amazon optimization <b>✳</b> Author branding <b>✳</b> Book trailers <b>✳</b> A+ content <b>✳</b> Reader discovery <b>✳</b> Launch creativity <b>✳</b></span>
+        <span>Amazon optimization <b>✳</b> Author branding <b>✳</b> Book trailers <b>✳</b> A+ content <b>✳</b> Reader discovery <b>✳</b> Launch creativity <b>✳</b></span>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="shell intro-grid">
+        <div class="intro-stamp" data-reveal><span>Good books deserve to be found.</span></div>
+        <div class="intro-copy" data-reveal>
+          <p class="eyebrow">A little about me</p>
+          <h2>Marketing with a <em>reader’s heart</em> and a strategist’s eye.</h2>
+          <p>I’m a book lover who enjoys reading novels, painting, singing, and discovering new places. Those interests keep me curious about stories, cultures, and the many ways people connect with books. I believe promotion should protect what makes a book special, not bury it under noise. My work brings together clear positioning, thoughtful copy, visual storytelling, and practical digital setup so authors can present their books with confidence.</p>
+          <p>From the first impression on an Amazon listing to the creative that gives a launch its personality, I focus on the details that help a book feel polished, consistent, and easy for its ideal readers to understand.</p>
+          <div class="principles">
+            <div class="principle"><strong>Author-first thinking</strong><span>Your voice and goals lead the strategy.</span></div>
+            <div class="principle"><strong>Creative with purpose</strong><span>Every visual and message has a job.</span></div>
+            <div class="principle"><strong>Practical execution</strong><span>Ideas become assets you can actually use.</span></div>
+            <div class="principle"><strong>Clear collaboration</strong><span>Thoughtful communication at every step.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="shell">
+        <div class="services-top">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">What I can help with</p>
+            <h2>Give your book the <em>right kind</em> of attention.</h2>
+            <p>Flexible creative and marketing support for authors at different stages, from a listing that needs a refresh to a launch that needs a clear visual identity.</p>
+          </div>
+          <p class="services-aside" data-reveal>Start with one focused project or bring several pieces together into a coordinated promotion plan.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card" data-reveal>
+            <span class="service-number">01 / DISCOVER</span><div class="service-icon" aria-hidden="true">⌕</div>
+            <h3>Amazon listing audits & optimization</h3>
+            <p>Review your book page, strengthen its description, refine discoverability elements, and make the buying experience clearer.</p>
+          </article>
+          <article class="service-card" data-reveal>
+            <span class="service-number">02 / POSITION</span><div class="service-icon" aria-hidden="true">✳</div>
+            <h3>Author branding & content</h3>
+            <p>Build a consistent author presence with platform-aware content, promotional copy, and a voice that still sounds like you.</p>
+          </article>
+          <article class="service-card" data-reveal>
+            <span class="service-number">03 / CREATE</span><div class="service-icon" aria-hidden="true">▣</div>
+            <h3>Book mockups & promo design</h3>
+            <p>Give your title a polished visual presentation through book mockups, launch graphics, and campaign-ready creative.</p>
+          </article>
+          <article class="service-card" data-reveal>
+            <span class="service-number">04 / MOVE</span><div class="service-icon" aria-hidden="true">▶</div>
+            <h3>Book trailers & short videos</h3>
+            <p>Turn the mood, themes, and hook of your book into a short visual story for launches and social channels.</p>
+          </article>
+          <article class="service-card" data-reveal>
+            <span class="service-number">05 / ENHANCE</span><div class="service-icon" aria-hidden="true">▤</div>
+            <h3>Amazon A+ Content</h3>
+            <p>Create cohesive enhanced-content modules that help communicate your book’s world, themes, and reasons to read.</p>
+          </article>
+          <article class="service-card" data-reveal>
+            <span class="service-number">06 / CONNECT</span><div class="service-icon" aria-hidden="true">↗</div>
+            <h3>Author websites & email setup</h3>
+            <p>Set up or refresh author websites, WordPress pages, and MailerLite email journeys that support reader relationships.</p>
+          </article>
+          <article class="service-card" data-reveal><span class="service-number">07 / WRITE</span><div class="service-icon">✍</div><h3>Book descriptions & sales copy</h3><p>Reader-focused book blurbs, author bios, back-cover copy, email copy, and promotional messaging.</p></article>
+          <article class="service-card" data-reveal><span class="service-number">08 / REACH</span><div class="service-icon">◎</div><h3>Social media & launch campaigns</h3><p>Author-focused content calendars, launch posts, platform graphics, and coordinated promotional campaigns.</p></article>
+          <article class="service-card" data-reveal><span class="service-number">09 / DISCOVER</span><div class="service-icon">☆</div><h3>Goodreads & reader outreach</h3><p>Goodreads profile support, book-club outreach materials, reader resources, and ethical review-request workflows.</p></article>
+          <article class="service-card" data-reveal><span class="service-number">10 / PUBLISH</span><div class="service-icon">▧</div><h3>Book launch & publishing support</h3><p>Launch checklists, media kits, author press materials, ARC coordination support, and publishing-page presentation.</p></article>
+          <article class="service-card" data-reveal><span class="service-number">11 / DESIGN</span><div class="service-icon">✦</div><h3>Cover & interior design support</h3><p>Book cover concepts, interior layout assistance, ebook formatting, and visual consistency checks.</p></article>
+          <article class="service-card" data-reveal><span class="service-number">12 / GROW</span><div class="service-icon">↗</div><h3>Author platform development</h3><p>Newsletter sign-up pages, reader magnets, welcome sequences, and simple audience-building systems.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="shell work-layout">
+        <div class="work-copy" data-reveal>
+          <p class="eyebrow">A project spotlight</p>
+          <h2>Creative work rooted in the story.</h2>
+          <p>Good promotion starts by understanding what makes a book worth talking about. This featured project brings together visual storytelling and reader-focused campaign support for a children’s title.</p>
+          <a class="button outline" href="mailto:clairehephzibah@gmail.com?subject=Portfolio%20and%20project%20enquiry">Ask about project work <span class="arrow">↗</span></a>
+        </div>
+        <article class="work-card" data-reveal>
+          <div class="work-visual" role="img" aria-label="Stylised mountain illustration representing The Legend of Denali">
+            <span class="moon"></span><span class="denali-word">THE<br>LEGEND<br>OF DENALI</span>
+            <div class="mountain back"></div><div class="mountain"></div><div class="mountain front"></div>
+          </div>
+          <div class="work-info">
+            <p class="eyebrow">Children’s fiction · Campaign creative</p>
+            <h3>The Legend of Denali: A Wolverine with Heart</h3>
+            <p>Creative support for a story about courage and kindness, including book-trailer direction, short-form promotional creative, Amazon A+ content, and reader-facing resources.</p>
+            <div class="work-tags"><span>Book trailer</span><span>Short-form video</span><span>A+ content</span><span>Reader resources</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="shell"><p class="work-disclaimer">Project description is a portfolio summary; no sales, ranking, or performance figures are claimed.</p>
+        <div class="video-note"><div><span class="project-type">AUTHOR VIDEO CHANNEL</span><h3>Gregory English on YouTube</h3><p>Explore Gregory’s official channel for author videos and book-related features. The exact Denali trailer was not independently identifiable from the public search results, so this links to his channel rather than embedding an unverified video.</p></div><a class="button outline" href="https://www.youtube.com/@gregoryenglish2567" target="_blank" rel="noopener noreferrer">Visit Gregory’s YouTube ↗</a></div>
+        <div class="video-note"><div><span class="project-type">BOOK TRAILER SEARCH</span><h3>Find The Legend of Denali trailer</h3><p>Open YouTube’s results for Gregory English and The Legend of Denali. Once the exact video URL is confirmed, it can replace this link with an embedded player.</p></div><a class="button outline" href="https://www.youtube.com/results?search_query=Gregory+English+The+Legend+of+Denali+trailer" target="_blank" rel="noopener noreferrer">View matching videos ↗</a></div>
+      </div></div>
+    </section>
+
+
+    <section class="section social-proof" id="social-proof"><div class="shell">
+      <div class="section-heading"><p class="eyebrow">From Claire on X</p><h2>Work, ideas & <em>bookish moments.</em></h2><p>A selection of posts shared from Claire’s public X profile. Open any post to view its original media and conversation.</p></div>
+      <div class="social-grid">
+        <article class="social-post"><div><span class="project-type">X POST · 01</span><blockquote class="twitter-tweet" data-conversation="none"><a href="https://x.com/HephzibahC14584/status/2109921502111891481">View this post on X</a></blockquote><p>Portfolio image or video shared by Claire.</p></div><a href="https://x.com/HephzibahC14584/status/2109921502111891481" target="_blank" rel="noopener noreferrer">View original post ↗</a></article>
+        <article class="social-post"><div><span class="project-type">X POST · 02</span><blockquote class="twitter-tweet" data-conversation="none"><a href="https://x.com/HephzibahC14584/status/2112466857886101810">View this post on X</a></blockquote><p>More examples of book promotion and creative work.</p></div><a href="https://x.com/HephzibahC14584/status/2112466857886101810" target="_blank" rel="noopener noreferrer">View original post ↗</a></article>
+        <article class="social-post"><div><span class="project-type">X POST · 03</span><blockquote class="twitter-tweet" data-conversation="none"><a href="https://x.com/HephzibahC14584/status/2112843780164358547">View this post on X</a></blockquote><p>A further example from Claire’s public feed.</p></div><a href="https://x.com/HephzibahC14584/status/2112843780164358547" target="_blank" rel="noopener noreferrer">View original post ↗</a></article>
+        <article class="social-post"><div><span class="project-type">X POST · 04</span><blockquote class="twitter-tweet" data-conversation="none"><a href="https://x.com/HephzibahC14584/status/2115368460733567439">View this post on X</a></blockquote><p>Creative content and author-facing promotion.</p></div><a href="https://x.com/HephzibahC14584/status/2115368460733567439" target="_blank" rel="noopener noreferrer">View original post ↗</a></article>
+        <article class="social-post"><div><span class="project-type">X POST · 05</span><blockquote class="twitter-tweet" data-conversation="none"><a href="https://x.com/HephzibahC14584/status/2115725276701213008">View this post on X</a></blockquote><p>Another post from Claire’s book marketing profile.</p></div><a href="https://x.com/HephzibahC14584/status/2115725276701213008" target="_blank" rel="noopener noreferrer">View original post ↗</a></article>
+      </div>
+      <p class="work-disclaimer">X controls the original post media and may require visitors to open the post on X to view it.</p>
+    </div></section>
+
+    <section class="section portfolio-books" id="portfolio-books">
+      <div class="shell">
+        <div class="section-heading" data-reveal><p class="eyebrow">Selected author projects</p><h2>Real books. <em>Thoughtful presentation.</em></h2><p>Book covers are shown as published editions for project identification. Promotional mockups below are illustrative design samples, not claims of commissioned work.</p></div>
+        <div class="portfolio-grid">
+          <article class="portfolio-book" data-reveal><img src="https://covers.openlibrary.org/b/isbn/9798270198541-L.jpg" alt="The Legend of Denali: A Wolverine with Heart book cover by Gregory English" loading="lazy"><div><span class="project-type">Children’s fiction · Gregory English</span><h3>The Legend of Denali: A Wolverine with Heart</h3><p>Campaign creative, trailer planning, Amazon A+ content, and reader-facing resources.</p><a href="https://readersfavorite.com/book-review/the-legend-of-denali" target="_blank" rel="noopener">View book details ↗</a></div></article>
+          <article class="portfolio-book" data-reveal><img src="https://covers.openlibrary.org/b/isbn/9781979146920-L.jpg" alt="The Dogs...Barking book cover by Jan Notzon" loading="lazy"><div><span class="project-type">Literary fiction · Jan Notzon</span><h3>The Dogs...Barking</h3><p>A featured author title included in the portfolio to showcase book-focused promotional support.</p><a href="https://books.apple.com/us/book/the-dogs-barking/id494257196" target="_blank" rel="noopener">View book details ↗</a></div></article>
+          <article class="portfolio-book" data-reveal><img src="https://pictures.abebooks.com/inventory/31085757007.jpg" alt="Breach of Trust by D. W. Buffa book cover" loading="lazy"><div><span class="project-type">Legal thriller · D. W. Buffa</span><h3>Breach of Trust</h3><p>Book cover reference for a featured title. Confirm the exact edition and scope of work before publishing a case study.</p><a href="https://www.abebooks.com/first-edition/Breach-Trust-Joseph-Antonelli-Novel-Buffa/31085757007/bd" target="_blank" rel="noopener">View cover source ↗</a></div></article>
+        </div>
+        <p class="work-disclaimer">Only services actually delivered should be described as completed client work. Remove or revise any project that does not represent a direct engagement.</p>
+      </div>
+    </section>
+
+    <section class="section mockup-showcase" id="mockups">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Book mockup art direction</p>
+          <h2>Real books. <em>Beautifully presented.</em></h2>
+          <p>A curated visual demonstration using published books and their recognizable cover artwork. These are presentation concepts, not commissioned work for the authors.</p>
+        </div>
+        <div class="real-mockup-stage">
+          <article class="real-mockup mockup-atomic" data-reveal>
+            <div class="mockup-scene scene-rose">
+              <div class="scene-label">01 / Modern nonfiction</div>
+              <div class="book-object">
+                <div class="book-spine"></div>
+                <img src="https://www.shopanemoia.com/cdn/shop/products/image_8585e73a-028f-4cec-9208-3193f489b085_600x.jpg?v=1770584556" alt="Atomic Habits by James Clear, real published cover shown in a styled book mockup" loading="lazy">
+              </div>
+              <div class="scene-caption"><span>ATOMIC HABITS</span><small>James Clear</small></div>
+            </div>
+            <div class="mockup-info"><span class="project-type">HARDCOVER · STUDIO DISPLAY</span><h3>Atomic Habits</h3><p>James Clear · A clean, warm product-style treatment for a bestselling nonfiction title.</p></div>
+          </article>
+          <article class="real-mockup mockup-midnight" data-reveal>
+            <div class="mockup-scene scene-sage">
+              <div class="scene-label">02 / Contemporary fiction</div>
+              <div class="book-object book-object-wide">
+                <div class="book-spine"></div>
+                <img src="https://down-id.img.susercontent.com/file/sg-11134201-7ra2x-m5ab2dtua7yi18" alt="The Midnight Library by Matt Haig, real published cover shown in a styled book mockup" loading="lazy">
+              </div>
+              <div class="scene-caption"><span>THE MIDNIGHT LIBRARY</span><small>Matt Haig</small></div>
+            </div>
+            <div class="mockup-info"><span class="project-type">FICTION · EDITORIAL DISPLAY</span><h3>The Midnight Library</h3><p>Matt Haig · A calm, atmospheric arrangement that lets the original cover lead.</p></div>
+          </article>
+          <article class="real-mockup mockup-alchemist" data-reveal>
+            <div class="mockup-scene scene-sand">
+              <div class="scene-label">03 / Literary classic</div>
+              <div class="book-object">
+                <div class="book-spine"></div>
+                <img src="https://cdn.shopify.com/s/files/1/0674/5433/7265/files/9780063442467_p2.jpg?crop=center&height=800&v=1766133136&width=800" alt="The Alchemist by Paulo Coelho, real published deluxe cover shown in a styled book mockup" loading="lazy">
+              </div>
+              <div class="scene-caption"><span>THE ALCHEMIST</span><small>Paulo Coelho</small></div>
+            </div>
+            <div class="mockup-info"><span class="project-type">DELUXE EDITION · CAMPAIGN VISUAL</span><h3>The Alchemist</h3><p>Paulo Coelho · A warm, golden display concept for a timeless literary title.</p></div>
+          </article>
+        </div>
+        <p class="work-disclaimer">These layouts are original portfolio presentation concepts created for this website using images of real, published book editions. The books and cover artwork belong to their respective authors, publishers and rights holders. Claire is not claiming to have designed or marketed these titles. Cover images are loaded from external sources and may vary by edition or availability.</p>
+      </div>
+    </section>
+    <section class="section pricing" id="pricing"><div class="shell"><div class="section-heading"><p class="eyebrow">Premium author services</p><h2>Strategic support for <em>your next book milestone.</em></h2><p>Every author and book has different needs. Tell me about your goals and I’ll recommend the right scope of support.</p></div>
+      <div class="pricing-feature"><div><span class="project-type">SIGNATURE SERVICE</span><h3>Amazon optimization</h3><strong class="starting-price" style="display:block;color:#d7f58a;font-size:2.2rem;margin:18px 0">Starting at $3,000+</strong><p>A comprehensive, tailored Amazon-focused service. The final investment depends on the author’s goals, catalogue, formats, and the level of support required.</p><p><strong>Installment payments are available.</strong></p></div><div class="price-list">
+        <div><span>Amazon listing audit & strategic review</span></div>
+        <div><span>Keyword research & search-term strategy</span></div>
+        <div><span>Category and browse-path research</span></div>
+        <div><span>Book title, subtitle & metadata optimization</span></div>
+        <div><span>Amazon book description and sales copy</span></div>
+        <div><span>Amazon A+ Content strategy and design</span></div>
+        <div><span>Author Central profile optimization</span></div>
+        <div><span>Series page and catalogue presentation</span></div>
+        <div><span>Competitive listing review and positioning</span></div>
+        <div><span>Launch and ongoing optimization guidance</span></div>
+      </div></div>
+      <div class="payment-note"><strong>Need a tailored package or want to discuss the investment?</strong><p>Installment payment arrangements are welcome. For negotiation, a custom scope, or a personalized quotation, contact Claire directly.</p><a class="button primary" href="mailto:clairehephzibah@gmail.com?subject=Amazon%20Optimization%20Package%20Enquiry">Request a custom quote ↗</a></div>
+      <div class="section-heading" style="margin-top:54px"><p class="eyebrow">Additional creative services</p><h2>More ways to bring <em>your book to life.</em></h2><p>Pricing for these services is provided by quotation based on the project scope.</p></div>
+      <div class="price-cards">
+        <article><span class="project-type">DESIGN</span><h3>Book mockups</h3><p>Professional 3D book mockups, promotional scenes, and launch-ready visuals.</p></article>
+        <article><span class="project-type">VIDEO</span><h3>Book trailers</h3><p>Story-led book trailers, teaser videos, and short-form promotional edits.</p></article>
+        <article><span class="project-type">AUTHOR BRAND</span><h3>Social media content</h3><p>Author content calendars, promotional copy, platform graphics, and campaign assets.</p></article>
+        <article><span class="project-type">WEB</span><h3>Author websites</h3><p>Responsive author websites, WordPress setup, landing pages, and MailerLite integration.</p></article>
+        <article><span class="project-type">COPY</span><h3>Book copywriting</h3><p>Book descriptions, author bios, back-cover copy, newsletters, and promotional messaging.</p></article>
+        <article><span class="project-type">LAUNCH</span><h3>Book launch support</h3><p>Launch planning, media kits, reader resources, Goodreads support, and book-club materials.</p></article>
+        <article><span class="project-type">PUBLISHING</span><h3>Book design & formatting</h3><p>Cover design support, interior layout, ebook formatting, and presentation checks.</p></article>
+        <article><span class="project-type">READER COMMUNITY</span><h3>Book club & reader engagement</h3><p>Book-club materials, discussion guides, reader magnets, and audience engagement resources.</p></article>
+      </div>
+      <p class="work-disclaimer">Amazon optimization is a professional service, not a guarantee of rankings, sales, reviews, or bestseller status. Advertising spend, platform fees, and third-party subscriptions are quoted separately where applicable.</p>
+    </div></section>
+
+    <section class="section travel" id="beyond-books"><div class="shell"><div class="section-heading"><p class="eyebrow">Beyond the bookshelf</p><h2>A curious mind, <em>always collecting stories.</em></h2><p>When I’m not working with authors, I enjoy painting, singing, reading novels, and exploring new places. Travel keeps me curious about the people, places, and perspectives that make stories meaningful.</p></div>
+      <div class="travel-grid"><figure><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Kyoto Japan at dusk" loading="lazy"><figcaption>Japan · A love of culture and detail</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85" alt="Paris city rooftops and Eiffel Tower" loading="lazy"><figcaption>France · Art, architecture, and stories</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=85" alt="Colourful coastal villages in Italy" loading="lazy"><figcaption>Italy · Colour and inspiration</figcaption></figure></div>
+      <p class="work-disclaimer">Travel photographs are illustrative destination imagery, not representations of Claire’s personal trips.</p>
+    </div></section>
+
+    <section class="section process" id="process">
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">The way we work</p>
+          <h2>Clear steps. Thoughtful details. No guesswork.</h2>
+          <p>A good collaboration should feel organized and personal. Here’s the rhythm I use to move a book project from idea to finished assets.</p>
+        </div>
+        <div class="steps">
+          <article class="step" data-reveal><span class="step-no">01</span><h3>Discover</h3><p>We talk about your book, your readers, your timeline, and what success means for this project.</p></article>
+          <article class="step" data-reveal><span class="step-no">02</span><h3>Position</h3><p>I map the message, audience, and creative direction so every piece feels connected.</p></article>
+          <article class="step" data-reveal><span class="step-no">03</span><h3>Create</h3><p>We turn the plan into polished copy, visuals, listing improvements, or digital assets.</p></article>
+          <article class="step" data-reveal><span class="step-no">04</span><h3>Refine</h3><p>We review the work, make thoughtful adjustments, and prepare everything for use.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="shell">
+        <div class="contact-panel" data-reveal>
+          <div class="contact-inner">
+            <p class="eyebrow">Your next chapter starts here</p>
+            <h2>Let’s help the right readers find your book.</h2>
+            <p>Tell me what you’re writing, where you are in the publishing journey, and what kind of support would make the biggest difference. We can take it from there.</p>
+            <div class="contact-actions">
+              <a class="button" href="mailto:clairehephzibah@gmail.com?subject=Let%E2%80%99s%20talk%20about%20my%20book">Email Claire <span class="arrow">↗</span></a>
+              <a class="button outline" href="https://x.com/HephzibahC14584" target="_blank" rel="noopener noreferrer">Connect on X <span class="arrow">↗</span></a>
+            </div>
+            <a class="contact-email" href="mailto:clairehephzibah@gmail.com">clairehephzibah@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <span class="footer-brand">Claire Hephzibah <span style="color:var(--violet)">✳</span></span>
+      <span>Book promotion specialist · Made with care for stories that matter.</span>
+      <div class="footer-links">
+        <a href="https://x.com/HephzibahC14584" target="_blank" rel="noopener noreferrer">X / Twitter ↗</a>
+        <a href="#social-proof">X portfolio ↗</a>
+        <a href="mailto:clairehephzibah@gmail.com">Email ↗</a>
+        <span>© <span id="year">2026</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+  <script>
+    document.body.classList.add('js-enabled');
+    const themeToggle = document.getElementById('themeToggle');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      themeToggle.textContent = isDark ? '☀' : '☾';
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    const revealItems = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('visible'));
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
